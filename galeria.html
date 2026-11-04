@@ -1810,9 +1810,9 @@ const aeroclubGalleryData = {"categories":[{"id":"actividad-vuelo","title":"Acti
         try{const u=new URL(String(f.imagen||''),PUBLIC_GALLERY_BASE);if(u.origin===PUBLIC_GALLERY_BASE)add(f,u.href);}catch(_e){}
       }}}
     catch(_e){/* Galería previa no disponible */}
-    try{const r=await fetch('https://aeroclub-diamante-sistema.sebastianbigot.workers.dev/api/galeria-publica',{cache:'no-store',mode:'cors'});
+    try{const r=await fetch('https://sistema.aeroclubdiamante.com.ar/api/galeria-publica',{cache:'no-store',mode:'cors'});
       if(r.ok){const j=await r.json();for(const f of (Array.isArray(j.fotos)?j.fotos:[])){
-        try{const u=new URL(String(f.imagen||''));if(u.origin==='https://aeroclub-diamante-sistema.sebastianbigot.workers.dev' )add(f,u.href);}catch(_e){}
+        try{const u=new URL(String(f.imagen||''));if(u.origin==='https://sistema.aeroclubdiamante.com.ar' )add(f,u.href);}catch(_e){}
       }}}
     catch(_e){/* Galería del Sistema Integral no disponible */}
     if(changed){renderCards();if(modal.classList.contains('is-open'))renderGrid();}
