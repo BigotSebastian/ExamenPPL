@@ -1612,8 +1612,48 @@ body #ac-home-eventos .ac-home-evento-flyer {width:116px;max-width:34%;max-heigh
 .site-header #ac-sesion-salir[hidden],.site-header #ac-sesion-ingreso[hidden]{display:none!important}
 @media(max-width:740px){.site-header .ac-sesion-estado{font-size:10px;max-width:104px}}
 </style>
+<style id="ac-navidad-2026">
+/* Navidad 2026: franja decorativa vertical fija, no interactiva y reducida */
+:root{--ac-xmas-rail-width:clamp(18px,2.4vw,30px)}
+/* El diseño y ancho original no se modifican. */
+.ac-navidad-rail{position:fixed;inset:0 auto 0 0;width:var(--ac-xmas-rail-width);height:100dvh;z-index:49;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 70% 8%,rgba(253,204,80,.18),transparent 30%),linear-gradient(90deg,#4d090d,#94151d 52%,#5f1016);box-shadow:inset -4px 0 10px rgba(0,0,0,.26),3px 0 13px rgba(44,14,23,.18)}
+.ac-navidad-rail:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(165deg,transparent 0 87px,rgba(251,218,139,.08) 88px,transparent 90px);opacity:.7}
+.ac-rail-garland{position:absolute;left:-4px;right:-4px;top:-7px;height:21vh;min-height:100px;background:radial-gradient(ellipse at 52% 12%,#1d6b3f 0 7%,transparent 23%),radial-gradient(ellipse at 10% 27%,#2b8a47 0 12%,transparent 27%),radial-gradient(ellipse at 70% 34%,#164e34 0 17%,transparent 36%),radial-gradient(ellipse at 30% 60%,#1c5631 0 13%,transparent 31%);filter:drop-shadow(0 3px 4px #35130e)}
+.ac-rail-ornament{position:absolute;top:10%;left:44%;font-size:clamp(13px,1.8vw,22px);filter:drop-shadow(0 0 6px rgba(255,215,95,.65));animation:ac-ornament 4s ease-in-out infinite;transform-origin:top center}
+.ac-rail-dot{position:absolute;width:6px;height:6px;border-radius:50%;background:#ffe5a0;box-shadow:0 0 4px #fff8cc,0 0 12px #ffd36d;animation:ac-twinkle 2.8s ease-in-out infinite alternate}
+.ac-rail-dot.d1{top:3%;left:19%;animation-delay:-.4s}.ac-rail-dot.d2{top:7%;left:70%;animation-delay:-1.6s}.ac-rail-dot.d3{top:14%;left:35%;animation-delay:-2.3s}.ac-rail-dot.d4{top:30%;left:75%;animation-delay:-.8s}.ac-rail-dot.d5{top:59%;left:22%;animation-delay:-1.2s}.ac-rail-dot.d6{top:91%;left:58%;animation-delay:-2.1s}
+.ac-rail-snow{position:absolute;color:#fff4d8;text-shadow:0 0 8px #f6db94;font-size:clamp(11px,1.5vw,20px);animation:ac-snow 8s linear infinite}
+.ac-rail-snow.s1{top:25%;left:22%;animation-delay:-1s}.ac-rail-snow.s2{top:43%;left:65%;animation-delay:-3.2s}.ac-rail-snow.s3{top:70%;left:15%;animation-delay:-5.5s}.ac-rail-snow.s4{top:82%;left:60%;animation-delay:-6.5s}
+.ac-rail-plane{position:absolute;top:50%;left:12%;color:#fff;font-size:clamp(14px,2.1vw,25px);text-shadow:0 0 8px #f2d69a;transform:rotate(-25deg);animation:ac-plane 6s ease-in-out infinite}
+.ac-rail-tree{position:absolute;bottom:12%;left:0;right:0;text-align:center;font-size:clamp(23px,3vw,39px);filter:drop-shadow(0 0 7px rgba(246,208,109,.72));animation:ac-twinkle 3s ease-in-out infinite alternate}
+.ac-rail-gift{position:absolute;bottom:3%;left:0;right:0;text-align:center;font-size:clamp(18px,2.4vw,31px);filter:drop-shadow(0 4px 5px #3c110e)}
+@keyframes ac-twinkle{0%{opacity:.45;filter:brightness(.7)}100%{opacity:1;filter:brightness(1.4)}}
+@keyframes ac-snow{0%{transform:translateY(-8px) rotate(0deg);opacity:.2}40%{opacity:.95}100%{transform:translateY(25px) rotate(30deg);opacity:.25}}
+@keyframes ac-ornament{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+@keyframes ac-plane{0%,100%{transform:translate(-3px,4px) rotate(-25deg)}50%{transform:translate(6px,-7px) rotate(-25deg)}}
+/* Sección central independiente; el resto del sitio conserva su estructura */
+.ac-navidad-section{position:relative;padding:30px 12px;text-align:center;background:transparent}
+.ac-navidad-section .ac-navidad-kicker{font-size:11px;letter-spacing:.18em;color:#dfc184;font-weight:800;text-transform:uppercase}
+.ac-navidad-section h2{color:#fff;margin:12px auto;font-size:clamp(25px,3.8vw,42px);line-height:1.16;max-width:760px}
+.ac-navidad-section p{color:#d8e5ee;max-width:660px;margin:12px auto 24px;font-size:15px}
+.ac-navidad-video-box{width:min(670px,100%);margin:0 auto;padding:0;border-radius:10px;background:transparent;box-shadow:none}
+.ac-navidad-video-box video{display:block;width:100%;height:auto;max-height:70vh;aspect-ratio:16/9;object-fit:contain;background:#06111c;border-radius:14px}
+.ac-navidad-video-actions{margin-top:16px;display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap}
+.ac-navidad-sound{border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.13);color:#fff;padding:9px 16px;border-radius:999px;cursor:pointer;font-size:13px;font-weight:650}
+.ac-navidad-sound:hover,.ac-navidad-sound:focus-visible{background:rgba(255,255,255,.24)}
+.ac-navidad-note{font-size:12px!important;color:#c0d0dc!important;margin:8px auto 0!important}
+@media(max-width:600px){:root{--ac-xmas-rail-width:18px}.ac-rail-garland{height:13vh}.ac-rail-tree{bottom:11%}.ac-rail-gift{bottom:3%}.ac-navidad-section{padding:20px 10px}.ac-navidad-section p{font-size:13px}.ac-navidad-video-box{padding:4px;border-radius:13px}.ac-navidad-video-box video{border-radius:9px}}
+@media(prefers-reduced-motion:reduce){.ac-navidad-rail *{animation:none!important}}
+</style>
 </head>
 <body>
+<aside class="ac-navidad-rail" aria-hidden="true">
+<div class="ac-rail-garland"></div>
+<span class="ac-rail-ornament">🔴</span>
+<i class="ac-rail-dot d1"></i><i class="ac-rail-dot d2"></i><i class="ac-rail-dot d3"></i><i class="ac-rail-dot d4"></i><i class="ac-rail-dot d5"></i><i class="ac-rail-dot d6"></i>
+<span class="ac-rail-snow s1">❄</span><span class="ac-rail-snow s2">✦</span><span class="ac-rail-snow s3">❄</span><span class="ac-rail-snow s4">✧</span>
+<span class="ac-rail-plane">✈</span><span class="ac-rail-tree">🎄</span><span class="ac-rail-gift">🎁</span>
+</aside>
 <header class="site-header">
   <div class="container nav ac-public-nav">
     <a class="brand" href="index.html#inicio">
@@ -1789,6 +1829,11 @@ body #ac-home-eventos .ac-home-evento-flyer {width:116px;max-width:34%;max-heigh
 <div class="bautismo-action"><h3>¿Te animás a vivir esta experiencia?</h3><p>Contactanos para conocer las modalidades disponibles y coordinar tu visita. Cada vuelo se realiza conforme a las condiciones meteorológicas y los criterios de seguridad operacional.</p><a href="#contacto">Consultar vuelos de bautismo</a><div class="bautismo-note">Actividad sujeta a disponibilidad y condiciones operativas. Las consultas no constituyen una reserva confirmada.</div></div>
 </div>
 </section>
+<section class="ac-navidad-section" id="navidad" aria-label="Video navideño del Aeroclub Diamante">
+<div class="container"><div class="ac-navidad-video-box">
+<video id="ac-navidad-video" controls autoplay muted loop playsinline preload="metadata" aria-label="Video navideño del Aeroclub Diamante">
+<source src="assets/navidad/saludo-navidad-2026.mp4" type="video/mp4">Tu navegador no admite video HTML5.
+</video></div></div></section>
 <!-- AEROMODELISMO -->
 <section class="aeromodel-section" id="aeromodelismo">
 <div class="container">
