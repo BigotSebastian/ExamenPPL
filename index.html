@@ -1632,17 +1632,21 @@ body #ac-home-eventos .ac-home-evento-flyer {width:116px;max-width:34%;max-heigh
 @keyframes ac-ornament{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
 @keyframes ac-plane{0%,100%{transform:translate(-3px,4px) rotate(-25deg)}50%{transform:translate(6px,-7px) rotate(-25deg)}}
 /* Sección central independiente; el resto del sitio conserva su estructura */
-.ac-navidad-section{position:relative;padding:30px 12px;text-align:center;background:transparent}
+.ac-navidad-section{position:relative;padding:12px 0;text-align:center;background:transparent}
+.ac-navidad-section>.container{width:100%;max-width:none}
 .ac-navidad-section .ac-navidad-kicker{font-size:11px;letter-spacing:.18em;color:#dfc184;font-weight:800;text-transform:uppercase}
 .ac-navidad-section h2{color:#fff;margin:12px auto;font-size:clamp(25px,3.8vw,42px);line-height:1.16;max-width:760px}
 .ac-navidad-section p{color:#d8e5ee;max-width:660px;margin:12px auto 24px;font-size:15px}
-.ac-navidad-video-box{width:min(670px,100%);margin:0 auto;padding:0;border-radius:10px;background:transparent;box-shadow:none}
-.ac-navidad-video-box video{display:block;width:100%;height:auto;max-height:70vh;aspect-ratio:16/9;object-fit:contain;background:#06111c;border-radius:14px}
+.ac-navidad-video-box{position:relative;isolation:isolate;width:100%;min-height:clamp(330px,44vw,540px);margin:0 auto;overflow:hidden;display:grid;place-items:center;background:#f8f6f4;border-radius:0;box-shadow:none}
+.ac-navidad-video-box:before{content:"";position:absolute;inset:-40px;background:url("assets/navidad/fondo-navidad-2026.png") center/cover no-repeat;filter:blur(37px) saturate(.8) brightness(.79);opacity:.84;transform:scale(1.05);pointer-events:none}
+.ac-navidad-video-box:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.82),transparent 16%,transparent 84%,rgba(255,255,255,.82));pointer-events:none}
+
+.ac-navidad-video-box video{position:relative;z-index:1;display:block;width:min(510px,94vw);height:min(510px,94vw);max-height:min(70vh,510px);object-fit:cover;object-position:center;background:transparent;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.13)}
 .ac-navidad-video-actions{margin-top:16px;display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap}
 .ac-navidad-sound{border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.13);color:#fff;padding:9px 16px;border-radius:999px;cursor:pointer;font-size:13px;font-weight:650}
 .ac-navidad-sound:hover,.ac-navidad-sound:focus-visible{background:rgba(255,255,255,.24)}
 .ac-navidad-note{font-size:12px!important;color:#c0d0dc!important;margin:8px auto 0!important}
-@media(max-width:600px){:root{--ac-xmas-rail-width:26px}.ac-rail-garland{height:13vh}.ac-rail-tree{bottom:11%}.ac-rail-gift{bottom:3%}.ac-navidad-section{padding:20px 10px}.ac-navidad-section p{font-size:13px}.ac-navidad-video-box{padding:4px;border-radius:13px}.ac-navidad-video-box video{border-radius:9px}}
+@media(max-width:600px){:root{--ac-xmas-rail-width:26px}.ac-rail-garland{height:13vh}.ac-rail-tree{bottom:11%}.ac-rail-gift{bottom:3%}.ac-navidad-section{padding:8px 0}.ac-navidad-section p{font-size:13px}.ac-navidad-video-box{min-height:320px;padding:0;border-radius:0}.ac-navidad-video-box video{border-radius:8px}}
 @media(prefers-reduced-motion:reduce){.ac-navidad-rail *{animation:none!important}}
 </style>
 </head>
@@ -2357,6 +2361,14 @@ salir.addEventListener('click',async()=>{
 });
 window.addEventListener('focus',()=>{void actualizar();});
 void actualizar();
+})();
+</script>
+<script id="ac-navidad-audio-suave-2026">
+(()=>{
+ const video=document.getElementById('ac-navidad-video');
+ if(!video)return;
+ // El navegador conserva autoplay en silencio. Al desilenciar, nivel inicial suave.
+ video.volume=0.15;
 })();
 </script>
 </body></html>
