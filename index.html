@@ -1651,14 +1651,15 @@ body #ac-home-eventos .ac-home-evento-flyer {width:116px;max-width:34%;max-heigh
 </style>
 <style id="ac-guirnaldas-superiores-2026">
 /* Dos guirnaldas ligeras sobre la portada; no modifican el diseño ni interceptan clics. */
-#inicio{position:relative}
-#inicio .ac-guirnalda-arriba{position:absolute;top:10px;width:clamp(170px,23vw,300px);height:auto;z-index:2;pointer-events:none;user-select:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.17))}
-#inicio .ac-guirnalda-izquierda{left:10px}
-#inicio .ac-guirnalda-derecha{right:10px;transform:scaleX(-1)}
-@media(max-width:600px){#inicio .ac-guirnalda-arriba{top:8px;width:clamp(120px,40vw,155px)}#inicio .ac-guirnalda-izquierda{left:4px}#inicio .ac-guirnalda-derecha{right:4px}}
+.ac-guirnalda-arriba{position:fixed;top:82px;width:clamp(170px,23vw,300px);height:auto;z-index:48;pointer-events:none;user-select:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.17))}
+.ac-guirnalda-izquierda{left:calc(var(--ac-xmas-rail-width) + 10px)}
+.ac-guirnalda-derecha{right:10px;transform:scaleX(-1)}
+@media(max-width:600px){.ac-guirnalda-arriba{top:82px;width:clamp(105px,33vw,145px)}.ac-guirnalda-izquierda{left:calc(var(--ac-xmas-rail-width) + 3px)}.ac-guirnalda-derecha{right:4px}}
 </style>
 </head>
 <body>
+<img class="ac-guirnalda-arriba ac-guirnalda-izquierda" src="assets/navidad/guirnalda-superior-2026.png" alt="" aria-hidden="true" decoding="async"/>
+<img class="ac-guirnalda-arriba ac-guirnalda-derecha" src="assets/navidad/guirnalda-superior-2026.png" alt="" aria-hidden="true" decoding="async"/>
 <aside class="ac-navidad-rail" aria-hidden="true">
 <div class="ac-rail-garland"></div>
 <span class="ac-rail-ornament">🔴</span>
@@ -1705,8 +1706,6 @@ body #ac-home-eventos .ac-home-evento-flyer {width:116px;max-width:34%;max-heigh
 <main>
 <!-- PORTADA: conserva la foto real del avión del Aeroclub -->
 <section class="hero" id="inicio">
-<img class="ac-guirnalda-arriba ac-guirnalda-izquierda" src="assets/navidad/guirnalda-superior-2026.png" alt="" aria-hidden="true" decoding="async"/>
-<img class="ac-guirnalda-arriba ac-guirnalda-derecha" src="assets/navidad/guirnalda-superior-2026.png" alt="" aria-hidden="true" decoding="async"/>
 
 <div class="container hero-inner">
 <div class="kicker">Aviación · Formación · Comunidad</div>
