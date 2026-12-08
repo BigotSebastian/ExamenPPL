@@ -1649,6 +1649,14 @@ body #ac-home-eventos .ac-home-evento-flyer {width:116px;max-width:34%;max-heigh
 @media(max-width:600px){:root{--ac-xmas-rail-width:26px}.ac-rail-garland{height:13vh}.ac-rail-tree{bottom:11%}.ac-rail-gift{bottom:3%}.ac-navidad-section{padding:8px 0}.ac-navidad-section p{font-size:13px}.ac-navidad-video-box{min-height:320px;padding:0;border-radius:0}.ac-navidad-video-box video{border-radius:8px}}
 @media(prefers-reduced-motion:reduce){.ac-navidad-rail *{animation:none!important}}
 </style>
+<style id="ac-guirnaldas-superiores-2026">
+/* Dos guirnaldas ligeras sobre la portada; no modifican el diseño ni interceptan clics. */
+#inicio{position:relative}
+#inicio .ac-guirnalda-arriba{position:absolute;top:10px;width:clamp(170px,23vw,300px);height:auto;z-index:2;pointer-events:none;user-select:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.17))}
+#inicio .ac-guirnalda-izquierda{left:10px}
+#inicio .ac-guirnalda-derecha{right:10px;transform:scaleX(-1)}
+@media(max-width:600px){#inicio .ac-guirnalda-arriba{top:8px;width:clamp(120px,40vw,155px)}#inicio .ac-guirnalda-izquierda{left:4px}#inicio .ac-guirnalda-derecha{right:4px}}
+</style>
 </head>
 <body>
 <aside class="ac-navidad-rail" aria-hidden="true">
@@ -1697,6 +1705,9 @@ body #ac-home-eventos .ac-home-evento-flyer {width:116px;max-width:34%;max-heigh
 <main>
 <!-- PORTADA: conserva la foto real del avión del Aeroclub -->
 <section class="hero" id="inicio">
+<img class="ac-guirnalda-arriba ac-guirnalda-izquierda" src="assets/navidad/guirnalda-superior-2026.png" alt="" aria-hidden="true" decoding="async"/>
+<img class="ac-guirnalda-arriba ac-guirnalda-derecha" src="assets/navidad/guirnalda-superior-2026.png" alt="" aria-hidden="true" decoding="async"/>
+
 <div class="container hero-inner">
 <div class="kicker">Aviación · Formación · Comunidad</div>
 <h1>Aeroclub<br/>Diamante</h1>
