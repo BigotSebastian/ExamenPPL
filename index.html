@@ -2367,8 +2367,18 @@ void actualizar();
 (()=>{
  const video=document.getElementById('ac-navidad-video');
  if(!video)return;
- // El navegador conserva autoplay en silencio. Al desilenciar, nivel inicial suave.
- video.volume=0.15;
+ // Comenzar en silencio. Activar audio a un nivel muy bajo, sin alterar
+ // los ajustes manuales posteriores del visitante.
+ const volumenInicial=0.05;
+ let estabaSilenciado=video.muted;
+ video.volume=volumenInicial;
+ video.addEventListener('volumechange',()=>{
+   const ahoraSilenciado=video.muted;
+   if(estabaSilenciado && !ahoraSilenciado){
+     video.volume=volumenInicial;
+   }
+   estabaSilenciado=ahoraSilenciado;
+ });
 })();
 </script>
 </body></html>
